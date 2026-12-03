@@ -1,12 +1,13 @@
 <?php
+defined('MOODLE_INTERNAL') || die();
 
 $callbacks = [
     [
-        'hook' => core_course\hook\after_form_definition::class,
-        'callback' => ['\local_moodle_lrs_plugin\hook\after_form_definition_hook', 'execute'],
+        'hook' => \core_enrol\hook\after_user_enrolled::class,
+        'callback' => [\local_moodle_lrs_plugin\observer::class, 'after_enrolled'],
     ],
     [
-        'hook' => core_course\hook\after_form_submission::class,
-        'callback' => ['\local_moodle_lrs_plugin\hook\after_form_submission_hook', 'execute'],
+        'hook' => \core\hook\output\before_standard_head_html_generation::class,
+        'callback' => [\local_moodle_lrs_plugin\local\video::class, 'load_player'],
     ],
 ];

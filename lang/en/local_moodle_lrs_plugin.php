@@ -1,67 +1,102 @@
 <?php
-
-
 /**
- * @package    local_moodle_lrs_plugin
- * @copyright  2025, Mohammed Hassan <betalamoud@gmail.com>
- * @license    MIT
- * @doc        https://docs.moodle.org/dev/Admin_settings
+ * @package local_moodle_lrs_plugin
+ * @copyright 2025 Mohammed Hassan <betalamoud@gmail.com>
+ * @license MIT (declared upstream)
  */
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['pluginname'] = 'Moodle LRS Plugin';
-$string['endpoint'] = 'LRS Endpoint';
-$string['endpoint_desc'] = 'Enter the URL of the LRS endpoint.';
-$string['username'] = 'Username';
-$string['username_desc'] = 'Enter the username for LRS authentication.';
-$string['password'] = 'Password';
-$string['password_desc'] = 'Enter the password for LRS authentication.';
-$string['platformname_ar'] = 'Platform Name (Arabic)';
-$string['platformname_ar_desc'] = 'Enter the name of the platform in Arabic.';
-$string['platformname'] = 'Platform Name';
-$string['platformname_desc'] = 'Enter the name of the platform.';
-$string['platformname_en'] = 'Platform Name (English)';
-$string['platformname_en_desc'] = 'Enter the name of the platform in English.';
-$string['generalsettings'] = 'LRS Plugin Settings';
-$string['test_connection'] = 'Test Connection';
-$string['test_connection_desc'] = 'Click here to test the connection to the LRS endpoint.';
-$string['select_statement'] = 'Select statement.';
-$string['send_statement'] = 'Send';
-$string['select_statement_desc'] = 'Please select a statement to try the linking process.';
-
-$string['user_enrolled_message'] = 'مرحبًا {$a->firstname}! لقد تم تسجيلك بنجاح في الدورة: {$a->coursename}';
-$string['lesson_completed_message'] = 'تهانينا {$a->firstname}! لقد أكملت الدرس: {$a->lessonname}';
-
-$string['eventvideowatched'] = 'Video Watched';
-
-$string['fullname'] = 'Course name';
-$string['course_duration_hours'] = 'Course duration (hours)';
-$string['course_duration'] = 'Course duration';
-$string['course_duration_minutes'] = 'Course duration (minutes)';
-$string['course_language'] = 'Course language';
-$string['is_nelc_enabled'] = 'Enable NELC linking';
-$string['bzzix_fields_section'] = 'Other Settings';
-$string['error_duration'] = 'Course duration must be positive.';
-
-$string['language_ar'] = 'Arabic';
-$string['language_en'] = 'English';
-$string['language_fr'] = 'French';
-$string['language_es'] = 'Spanish';
-$string['language_de'] = 'German';
-$string['language_it'] = 'Italian';
-$string['language_ru'] = 'Russian';
-$string['language_zh'] = 'Chinese';
-$string['language_ja'] = 'Japanese';
-$string['language_tr'] = 'Turkish';
-$string['language_hi'] = 'Hindi';
-$string['language_pt'] = 'Portuguese';
-
-
-$string['pluginname'] = 'Moodle LRS Plugin';
-$string['lesson_duration'] = 'Lesson duration';
-$string['lesson_duration_help'] = 'Enter the lesson duration in hours and minutes';
-$string['hours'] = 'hours';
-$string['minutes'] = 'minutes';
-$string['numeric'] = 'You must enter a numeric value';
-$string['maxminutes'] = 'Minutes must be less than 60';
+$string['actions'] = 'Actions';
+$string['attempts'] = 'Attempts';
+$string['avgdelay'] = 'Average delivery latency in seconds';
+$string['batchsize'] = 'Maximum queue batch size';
+$string['connection'] = 'Test the selected connection';
+$string['connectionok'] = 'The LRS confirmed xAPI 1.0.3 support.';
+$string['courseconfiguration'] = 'Course configuration';
+$string['coursenotready'] = 'Course description, language, duration, external ID, HTTPS program URL and an eligible instructor are required.';
+$string['courseready'] = 'Course metadata complete';
+$string['courses'] = 'Courses';
+$string['dashboard'] = 'NELC integration dashboard';
+$string['deliveries'] = 'Recent deliveries and validation issues';
+$string['dob'] = 'Date of birth field';
+$string['dob_desc'] = 'If approved, enter profile:shortname.';
+$string['duplicateexternalid'] = 'This course identifier is already in use.';
+$string['duration'] = 'Course duration in minutes';
+$string['enableintegration'] = 'Enable NELC integration';
+$string['environment'] = 'Delivery environment';
+$string['export'] = 'Export filtered deliveries';
+$string['externalid'] = 'Stable external course identifier';
+$string['filter_courseid'] = 'Course ID';
+$string['filter_eventtype'] = 'Event type';
+$string['filter_id'] = 'Delivery ID';
+$string['filter_since'] = 'From date in UTC';
+$string['filter_status'] = 'Status code';
+$string['identity'] = 'Learner identity field';
+$string['identity_desc'] = 'Use idnumber or profile:shortname.';
+$string['instructorid'] = 'Instructor Moodle user ID';
+$string['integrationoff'] = 'The global capture switch is off.';
+$string['integrationon'] = 'The global capture switch is on.';
+$string['invalidduration'] = 'Enter a valid duration.';
+$string['invalidinstructor'] = 'Choose an active enrolled Moodle instructor with a valid email.';
+$string['invalidtransport'] = 'Verify the approved endpoint and registration owner in server configuration.';
+$string['language'] = 'Course language tag';
+$string['lastsent'] = 'Last acknowledged delivery';
+$string['lastworker'] = 'Last worker execution';
+$string['maxattempts'] = 'Maximum automated attempts';
+$string['maxdelay'] = 'Maximum backoff in seconds';
+$string['metric'] = 'Metric';
+$string['mobile'] = 'Mobile field';
+$string['mobile_desc'] = 'If approved, enter profile:shortname.';
+$string['moodle_lrs_plugin:manage'] = 'Manage NELC course settings and delivery';
+$string['moodle_lrs_plugin:view'] = 'View NELC delivery diagnostics';
+$string['namear'] = 'Licensed Arabic platform name';
+$string['namear_desc'] = 'Enter the licensed name exactly.';
+$string['nameen'] = 'Licensed English platform name';
+$string['nameen_desc'] = 'Enter the licensed name exactly.';
+$string['nationality'] = 'Nationality field';
+$string['nationality_desc'] = 'If approved, enter profile:shortname.';
+$string['oldest'] = 'Oldest queued event';
+$string['platform'] = 'Provider code';
+$string['platform_desc'] = 'Use the assigned provider-number code.';
+$string['pluginname'] = 'NELC / FutureX integration';
+$string['privacy:course'] = 'The selected instructor for a course.';
+$string['privacy:futurex'] = 'NELC\'s FutureX Learning Record Store receives learning statements.';
+$string['privacy:instructor'] = 'Configured instructor\'s name and mailbox.';
+$string['privacy:intervals'] = 'Unique playback intervals.';
+$string['privacy:learner'] = 'Learner and approved learner identifier.';
+$string['privacy:life'] = 'The learner\'s reporting lifecycle.';
+$string['privacy:outbox'] = 'Statement and delivery state.';
+$string['privacy:payload'] = 'Learning event, identity, contextual course metadata, outcomes and any configured learner registration metadata.';
+$string['privacy:time'] = 'Original event time.';
+$string['privacy:video'] = 'Viewing progress in configured resources.';
+$string['production'] = 'Production';
+$string['programurl'] = 'Program URL';
+$string['queuedepth'] = 'Queue depth';
+$string['readiness'] = 'Metadata readiness';
+$string['reason'] = 'Reason code';
+$string['resume'] = 'Resume automatic delivery';
+$string['retention'] = 'Payload and playback retention in days';
+$string['retry'] = 'Retry delivery';
+$string['sandbox'] = 'Sandbox';
+$string['searchcourses'] = 'Search by course name';
+$string['serverconfig'] = 'Set the approved endpoint and credentials in server configuration. See the configuration guide.';
+$string['settings'] = 'NELC integration settings';
+$string['status_blocked'] = 'Blocked';
+$string['status_cancelled'] = 'Cancelled';
+$string['status_dead'] = 'Retry limit reached';
+$string['status_failed'] = 'Failed';
+$string['status_pending'] = 'Pending';
+$string['status_retry'] = 'Scheduled retry';
+$string['status_sent'] = 'Sent';
+$string['successrate'] = 'Success rate for sent, failed and exhausted events';
+$string['taskoutbox'] = 'Send queued NELC statements';
+$string['taskpurge'] = 'Purge expired NELC data';
+$string['updatelocked'] = 'Another operation is running. Try again shortly.';
+$string['value'] = 'Value';
+$string['administrativeaction'] = 'NELC administrative operation';
+$string['learnerenrolled'] = 'NELC learner enrollment recognized';
+$string['history'] = 'Delivery attempt history';
+$string['revalidate'] = 'Revalidate after correction';
+$string['videoduration'] = 'Video duration in seconds — {$a}';
+$string['videoenabled'] = 'Enable native Resource video tracking';

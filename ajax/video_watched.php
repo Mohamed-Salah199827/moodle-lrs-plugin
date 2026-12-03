@@ -1,28 +1,50 @@
 <?php
 define('AJAX_SCRIPT', true);
-require_once(__DIR__ . '/../../../config.php');
-require_login();
 
-$videoid = required_param('videoid', PARAM_INT);
-$courseid = required_param('courseid', PARAM_INT);
-$duration = required_param('duration', PARAM_INT);
+require_once('../../../config.php');
 
-$context = context_course::instance($courseid);
-require_capability('mod/page:view', $context);
+use local_moodle_lrs_plugin\local\config;
+use local_moodle_lrs_plugin\local\outbox;
+use local_moodle_lrs_plugin\local\video;
 
-$event = \local_moodle_lrs_plugin\event\video_watched::create([
-    'context'  => $context, // ✅ استخدام `context` بدلاً من `contextid`
-    'objectid' => $videoid,
-    'relateduserid' => $USER->id, // ✅ استخدام `relateduserid` بدل `userid`
-    'other'    => [
-        'courseid' => $courseid,
-        'duration' => $duration, // ✅ إصلاح الخطأ وتمرير القيمة الصحيحة
-    ],
-]);
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store');
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    echo '{}';
+    exit;
+}
+$cmid = required_param('cmid', PARAM_INT);
+[$course, $cm] = get_course_and_cm_from_cmid($cmid, 'resource');
+require_login($course, false, $cm);
+require_sesskey();
+require_capability('mod/resource:view', $cm->context);
+$settings = config::course($course->id, config::environment());
+if (
+    !$settings || !config::integer('videoenabled', 0, 0, 1) || !$cm->uservisible ||
+        !outbox::eligible($course->id, $USER->id)
+) {
+    http_response_code(403);
+    echo '{}';
+    exit;
+}
 
-$event->trigger();
-
-// ✅ تعيين الهيدر المناسب لاستجابة JSON
-header('Content-Type: application/json');
-echo json_encode(['status' => 'success']);
-exit; // ✅ استخدام `exit` بدل `die()` لتحسين الممارسة
+try {
+    $data = required_param('progress', PARAM_RAW);
+    if (strlen($data) > 4096) {
+        throw new DomainException('invalid_video_report');
+    }
+    $input = json_decode($data, true, 8, JSON_THROW_ON_ERROR);
+    if (!is_array($input)) {
+        throw new DomainException('invalid_video_report');
+    }
+    $userid = (int)$USER->id;
+    \core\session\manager::write_close();
+    echo json_encode(['credited' => video::report($cm, $settings, $userid, $input)], JSON_THROW_ON_ERROR);
+} catch (OverflowException $exception) {
+    http_response_code(429);
+    echo '{}';
+} catch (DomainException | JsonException $exception) {
+    http_response_code(422);
+    echo '{}';
+}
