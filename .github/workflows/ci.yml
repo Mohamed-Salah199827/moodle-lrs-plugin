@@ -12,6 +12,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
@@ -34,6 +36,7 @@ jobs:
       - uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: 'false'
 
   moodle:
     runs-on: ubuntu-24.04
@@ -57,6 +60,12 @@ jobs:
           extensions: curl, dom, gd, intl, mbstring, mysqli, sodium, xml, zip
           ini-values: max_input_vars=5000
           coverage: none
+      - name: Generate and verify the Moodle PHPUnit locale
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y locales
+          sudo locale-gen en_AU.UTF-8
+          php -r 'if (setlocale(LC_TIME, "en_AU.UTF-8") === false) { fwrite(STDERR, "Moodle PHPUnit locale unavailable\n"); exit(1); } echo setlocale(LC_TIME, 0), PHP_EOL;'
       - name: Install locked Moodle dependencies
         run: |
           git clone --depth 1 --branch v4.5.1 https://github.com/moodle/moodle.git /tmp/nelc-moodle
@@ -65,7 +74,7 @@ jobs:
           git archive HEAD | tar -x -C /tmp/nelc-moodle/local/moodle_lrs_plugin
           cd /tmp/nelc-moodle
           composer install --no-interaction --prefer-dist
-      - name: Fresh installation and Moodle PHPUnit
+      - name: Fresh Moodle installation
         run: |
           cd /tmp/nelc-moodle
           php admin/cli/install.php --non-interactive --agree-license --wwwroot=http://localhost:8080 \
@@ -73,7 +82,13 @@ jobs:
             --prefix=mdl_ --fullname='NELC test site' --shortname=nelctest \
             --adminuser=admin --adminpass="$(openssl rand -hex 24)Aa1!" --adminemail=admin@example.invalid
           sed -i '/require_once/i $CFG->phpunit_prefix = "tst_";\n$CFG->phpunit_dataroot = "/tmp/nelc-phpunit";' config.php
+      - name: Run plugin PHPUnit suite on Moodle and MySQL
+        working-directory: /tmp/nelc-moodle
+        run: |
           php admin/tool/phpunit/cli/init.php --disable-composer
-          php vendor/bin/phpunit --testsuite local_moodle_lrs_plugin_testsuite
-      - name: Check upstream dependency advisories
-        run: composer --working-dir=/tmp/nelc-moodle audit --locked
+          php vendor/bin/phpunit --testsuite local_moodle_lrs_plugin_testsuite --fail-on-skipped --fail-on-incomplete
+      - name: Audit the pinned Moodle Composer lock
+        run: |
+          audit_status=0
+          composer --working-dir=/tmp/nelc-moodle audit --locked --format=json > "$RUNNER_TEMP/moodle-composer-audit.json" || audit_status=$?
+          python3 tools/check_moodle_audit.py /tmp/nelc-moodle/composer.lock "$RUNNER_TEMP/moodle-composer-audit.json" "$audit_status"
