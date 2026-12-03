@@ -1,67 +1,102 @@
 <?php
-
-
 /**
- * @package    local_moodle_lrs_plugin
- * @copyright  2025, Mohammed Hassan <betalamoud@gmail.com>
- * @license    MIT
- * @doc        https://docs.moodle.org/dev/Admin_settings
+ * @package local_moodle_lrs_plugin
+ * @copyright 2025 Mohammed Hassan <betalamoud@gmail.com>
+ * @license MIT (declared upstream)
  */
- 
+
 defined('MOODLE_INTERNAL') || die();
 
-$string['pluginname'] = 'بلاجن Moodle LRS';
-$string['endpoint'] = 'نقطة نهاية LRS';
-$string['endpoint_desc'] = 'أدخل عنوان URL لنقطة نهاية LRS.';
-$string['username'] = 'اسم المستخدم';
-$string['username_desc'] = 'أدخل اسم المستخدم لمصادقة LRS.';
-$string['password'] = 'كلمة المرور';
-$string['password_desc'] = 'أدخل كلمة المرور لمصادقة LRS.';
-$string['platformname_ar'] = 'اسم المنصة (بالعربية)';
-$string['platformname_ar_desc'] = 'أدخل اسم المنصة باللغة العربية.';
-$string['platformname'] = 'اسم المنصة';
-$string['platformname_desc'] = 'أدخل اسم المنصة.';
-$string['platformname_en'] = 'اسم المنصة (بالإنجليزية)';
-$string['platformname_en_desc'] = 'أدخل اسم المنصة باللغة الإنجليزية.';
-$string['generalsettings'] = 'إعدادات LRS Plugin';
-$string['test_connection'] = 'اختبار الاتصال';
-$string['test_connection_desc'] = 'اضغط هنا لاختبار الاتصال بنقطة نهاية LRS.';
-$string['select_statement'] = 'اختر statement.';
-$string['send_statement'] = 'إرسال';
-$string['select_statement_desc'] = 'برجاء اختيار statement لتجربة عملية الربط.';
-
-$string['user_enrolled_message'] = 'مرحبًا {$a->firstname}! لقد تم تسجيلك بنجاح في الدورة: {$a->coursename}';
-$string['lesson_completed_message'] = 'تهانينا {$a->firstname}! لقد أكملت الدرس: {$a->lessonname}';
-
-$string['eventvideowatched'] = 'تمت مشاهدة الفيديو';
-
-$string['fullname'] = 'اسم الدورة';
-$string['course_duration_hours'] = 'مدة الدورة (ساعات)';
-$string['course_duration'] = 'مدة الدورة';
-$string['course_duration_minutes'] = 'مدة الدورة (دقائق)';
-$string['course_language'] = 'لغة الدورة';
-$string['is_nelc_enabled'] = 'تمكين الربط مع NELC';
-$string['bzzix_fields_section'] = 'إعدادات أخرى';
-$string['error_duration'] = 'يجب أن تكون مدة الدورة قيمة موجبة.';
-
-$string['language_ar'] = 'العربية';
-$string['language_en'] = 'الإنجليزية';
-$string['language_fr'] = 'الفرنسية';
-$string['language_es'] = 'الإسبانية';
-$string['language_de'] = 'الألمانية';
-$string['language_it'] = 'الإيطالية';
-$string['language_ru'] = 'الروسية';
-$string['language_zh'] = 'الصينية';
-$string['language_ja'] = 'اليابانية';
-$string['language_tr'] = 'التركية';
-$string['language_hi'] = 'الهندية';
-$string['language_pt'] = 'البرتغالية';
-
-
-$string['pluginname'] = 'Moodle LRS Plugin';
-$string['lesson_duration'] = 'مدة الدرس';
-$string['lesson_duration_help'] = 'أدخل مدة الدرس بالساعات والدقائق';
-$string['hours'] = 'ساعات';
-$string['minutes'] = 'دقائق';
-$string['numeric'] = 'يجب إدخال قيمة رقمية';
-$string['maxminutes'] = 'يجب أن تكون الدقائق أقل من 60';
+$string['actions'] = 'الإجراءات';
+$string['attempts'] = 'المحاولات';
+$string['avgdelay'] = 'متوسط زمن الإرسال بالثواني';
+$string['batchsize'] = 'الحد الأقصى لحجم دفعة الإرسال';
+$string['connection'] = 'اختبار الاتصال المحدد';
+$string['connectionok'] = 'أكد مخزن سجلات التعلم دعم الإصدار xAPI 1.0.3.';
+$string['courseconfiguration'] = 'إعداد المقرر';
+$string['coursenotready'] = 'يلزم إدخال وصف المقرر واللغة والمدة والمعرّف الخارجي ورابط البرنامج الآمن واختيار مدرب مؤهل.';
+$string['courseready'] = 'بيانات المقرر مكتملة';
+$string['courses'] = 'المقررات';
+$string['dashboard'] = 'لوحة متابعة تكامل المركز الوطني';
+$string['deliveries'] = 'عمليات الإرسال الأخيرة ومشكلات التحقق';
+$string['dob'] = 'حقل تاريخ الميلاد';
+$string['dob_desc'] = 'إذا كان الحقل معتمداً، أدخل profile:shortname.';
+$string['duplicateexternalid'] = 'معرّف المقرر مستخدم بالفعل.';
+$string['duration'] = 'مدة المقرر بالدقائق';
+$string['enableintegration'] = 'تفعيل تكامل المركز الوطني';
+$string['environment'] = 'بيئة الإرسال';
+$string['export'] = 'تصدير عمليات الإرسال المطابقة';
+$string['externalid'] = 'المعرّف الخارجي الثابت للمقرر';
+$string['filter_courseid'] = 'معرّف المقرر';
+$string['filter_eventtype'] = 'نوع الحدث';
+$string['filter_id'] = 'معرّف الإرسال';
+$string['filter_since'] = 'من تاريخ بالتوقيت العالمي';
+$string['filter_status'] = 'رمز الحالة';
+$string['identity'] = 'حقل هوية المتعلم';
+$string['identity_desc'] = 'استخدم idnumber أو profile:shortname.';
+$string['instructorid'] = 'معرّف حساب المدرب في مودل';
+$string['integrationoff'] = 'مفتاح التقاط الأحداث العام غير مفعّل.';
+$string['integrationon'] = 'مفتاح التقاط الأحداث العام مفعّل.';
+$string['invalidduration'] = 'أدخل مدة صحيحة.';
+$string['invalidinstructor'] = 'اختر مدرباً مسجلاً ونشطاً في مودل وله بريد إلكتروني صالح.';
+$string['invalidtransport'] = 'تحقق من عنوان الاتصال المعتمد والجهة المسؤولة عن إرسال التسجيل في إعدادات الخادم.';
+$string['language'] = 'رمز لغة المقرر';
+$string['lastsent'] = 'آخر إرسال مؤكد';
+$string['lastworker'] = 'آخر تشغيل لمعالج الإرسال';
+$string['maxattempts'] = 'الحد الأقصى للمحاولات التلقائية';
+$string['maxdelay'] = 'الحد الأقصى للانتظار بالثواني';
+$string['metric'] = 'المؤشر';
+$string['mobile'] = 'حقل رقم الجوال';
+$string['mobile_desc'] = 'إذا كان الحقل معتمداً، أدخل profile:shortname.';
+$string['moodle_lrs_plugin:manage'] = 'إدارة إعدادات المقررات والإرسال';
+$string['moodle_lrs_plugin:view'] = 'عرض تشخيصات إرسال بيانات التكامل';
+$string['namear'] = 'اسم المنصة المرخص بالعربية';
+$string['namear_desc'] = 'أدخل الاسم المرخص كما هو.';
+$string['nameen'] = 'اسم المنصة المرخص بالإنجليزية';
+$string['nameen_desc'] = 'أدخل الاسم المرخص كما هو.';
+$string['nationality'] = 'حقل الجنسية';
+$string['nationality_desc'] = 'إذا كان الحقل معتمداً، أدخل profile:shortname.';
+$string['oldest'] = 'أقدم حدث في قائمة الانتظار';
+$string['platform'] = 'رمز مزود الخدمة';
+$string['platform_desc'] = 'أدخل رمز مزود الخدمة المعتمد مع رقمه.';
+$string['pluginname'] = 'تكامل المركز الوطني للتعليم الإلكتروني / FutureX';
+$string['privacy:course'] = 'المدرب المحدد للمقرر.';
+$string['privacy:futurex'] = 'يتلقى مخزن سجلات التعلم FutureX التابع للمركز الوطني بيانات التعلم.';
+$string['privacy:instructor'] = 'اسم المدرب المحدد وبريده الإلكتروني.';
+$string['privacy:intervals'] = 'فترات المشاهدة الفريدة.';
+$string['privacy:learner'] = 'المتعلم ومعرّف المتعلم المعتمد.';
+$string['privacy:life'] = 'سجل دورة حياة تقارير المتعلم.';
+$string['privacy:outbox'] = 'بيان التعلم وحالة إرساله.';
+$string['privacy:payload'] = 'حدث التعلم والهوية وسياق المقرر والنتائج وبيانات التسجيل المضبوطة.';
+$string['privacy:time'] = 'وقت الحدث الأصلي.';
+$string['privacy:video'] = 'تقدم مشاهدة الموارد المضبوطة.';
+$string['production'] = 'بيئة الإنتاج';
+$string['programurl'] = 'رابط البرنامج';
+$string['queuedepth'] = 'حجم قائمة الانتظار';
+$string['readiness'] = 'جاهزية البيانات';
+$string['reason'] = 'رمز السبب';
+$string['resume'] = 'استئناف الإرسال التلقائي';
+$string['retention'] = 'مدة الاحتفاظ ببيانات الإرسال والمشاهدة بالأيام';
+$string['retry'] = 'إعادة محاولة الإرسال';
+$string['sandbox'] = 'البيئة التجريبية';
+$string['searchcourses'] = 'البحث باسم المقرر';
+$string['serverconfig'] = 'اضبط عنوان الاتصال المعتمد وبيانات المصادقة في إعدادات الخادم. راجع دليل الإعداد.';
+$string['settings'] = 'إعدادات تكامل المركز الوطني';
+$string['status_blocked'] = 'محظور';
+$string['status_cancelled'] = 'ملغى';
+$string['status_dead'] = 'بلغ الحد الأقصى للمحاولات';
+$string['status_failed'] = 'فشل';
+$string['status_pending'] = 'قيد الانتظار';
+$string['status_retry'] = 'إعادة محاولة مجدولة';
+$string['status_sent'] = 'أُرسل';
+$string['successrate'] = 'نسبة نجاح الأحداث المرسلة والفاشلة والتي بلغت حد المحاولات';
+$string['taskoutbox'] = 'إرسال بيانات التعلم المدرجة في قائمة الانتظار';
+$string['taskpurge'] = 'حذف بيانات التكامل المنتهية الصلاحية';
+$string['updatelocked'] = 'هناك عملية جارية. أعد المحاولة بعد قليل.';
+$string['value'] = 'القيمة';
+$string['administrativeaction'] = 'عملية إدارية لتكامل المركز الوطني';
+$string['learnerenrolled'] = 'تم التعرف على تسجيل المتعلم';
+$string['history'] = 'سجل محاولات الإرسال';
+$string['revalidate'] = 'إعادة التحقق بعد التصحيح';
+$string['videoduration'] = 'مدة الفيديو بالثواني — {$a}';
+$string['videoenabled'] = 'تفعيل تتبع فيديوهات مورد مودل';

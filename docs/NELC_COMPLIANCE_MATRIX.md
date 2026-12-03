@@ -1,0 +1,21 @@
+# NELC compliance matrix
+
+The supplied profile is the primary reference for this adaptation. The Blackboard supplement uses an account identifier and academic fields specific to its implementation. The supplied Postman collection listed 100 requests and contained no identifiable Statements resource, xAPI version header, or actor/verb request payload. The four legacy reference-implementation links were inaccessible during review. No sample endpoint or credential was copied. [Profile guide](https://github.com/kalraymi/NELC-Integration) · [Blackboard supplement](https://github.com/kalraymi/NELC-Integration/blob/main/BlackBoard%20Ultra%20xAPI%20Integration.md) · [Postman collection](https://github.com/kalraymi/NELC-Integration/blob/main/MyFutureX.postman_collection.json) · [xAPI communication](https://github.com/adlnet/xAPI-Spec/blob/master/xAPI-Communication.md)
+
+| Requirement | Implementation | Evidence and acceptance gap |
+|---|---|---|
+| Registered first and Initialized on first activity | New Moodle enrollment and student-role hook, then supported learner module view or quiz submission. Both have stable keys and delivery prerequisites. | `lifecycle_test` covers real Moodle event order. Verify Academy's actual integration path and Registered owner. |
+| Watched at 90% and video ending | `video` merges checked native Resource ranges and requires evidence of ending. | `domain_test` covers thresholds and seeks by range. `lifecycle_test` covers persisted ranges and deduplication. Confirm ending policy and supported media with NELC. |
+| Completed lesson and module | Moodle completion records for supported activity types. Aggregates tracked requirements in the section. | Core Moodle event contracts reviewed. Verify section policy and optional modules on staging. |
+| Attended | Adapter accepts verified provider evidence with the virtual-classroom type. | Provider-specific implementation and test pending provider inventory. |
+| Attempted | Moodle quiz rescaling, grade item pass threshold, stable attempt ID and course-module hierarchy. | `lifecycle_test` includes delayed grading and scaling. Confirm score behavior for special grading methods during acceptance. |
+| Progressed | Normalized Moodle tracked-activity completion at distinct whole percent values per lifecycle. | No separate timed progress poll. Confirm reporting cadence and meaning of result.completion. |
+| Completed course | Authoritative Moodle course_completed event and lifecycle key. | `lifecycle_test` checks affected learner attribution and deduplication. |
+| Rated | Adapter boundary for confirmed course evaluations. | Rating provider, scale and update reporting are pending. |
+| Earned | Adapter accepts verified issuance evidence with HTTPS verification URL. | Certificate provider and approved verification link are pending. |
+| Learner identity and mbox | Approved field resolver and documented 10-digit pattern starting with 1, 2 or 4. | `domain_test` and `lifecycle_test`. Rules for other learner categories require NELC confirmation. |
+| Instructor and licensed platform | Explicit instructor assignment and active Moodle teaching capability. Provider code and bilingual platform names required. | `lifecycle_test` exercises valid course and platform data. Confirm exact licensed names and code. |
+| Durations, timestamps, IDs and text | UTC seconds represented with a millisecond field, normalized HTML descriptions, language tags, and hierarchical activity IDs. | `domain_test` covers format rules. Confirm external ID conventions and multilingual course requirements. |
+| Registration extensions | Course duration, LMS URL, program URL and learner full name. Mobile, nationality and DOB are resolved when explicitly mapped. | Exact applicability and formatting still require FutureX acceptance. School metadata excluded pending applicability. |
+| Backend authentication and idempotency | Server-only endpoint and auth, HTTPS address checks and stable IDs. Validates POST UUID acknowledgment or PUT 204. | `domain_test` and injected delivery double. Actual endpoint, authentication, POST/PUT and conflict behavior require sandbox evidence. |
+| Browser information | Omitted pending authorization and applicability. | Confirm collection policy before implementation. |

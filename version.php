@@ -1,19 +1,14 @@
 <?php
-
 /**
- * @package    local_moodle_lrs_plugin
- * @copyright  2025, Mohammed Hassan <betalamoud@gmail.com>
- * @license    MIT
- * @doc        https://docs.moodle.org/dev/version.php
+ * @package local_moodle_lrs_plugin
+ * @copyright 2025 Mohammed Hassan <betalamoud@gmail.com>
+ * @license MIT (declared upstream)
  */
 
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moodle_lrs_plugin';
-$plugin->version   = 2025121020; // YYYYMMDDXX (تاريخ الإصدار)
-$plugin->requires  = 2022041900; // الحد الأدنى من إصدار Moodle (Moodle 4.0)
-$plugin->maturity = MATURITY_STABLE;
-$plugin->release = '2.0.0';
-$plugin->dependencies = [
-    'tool_courserating' => ANY_VERSION, // هذا البلاجن مطلوب
-];
+$plugin->version = 2026120300;
+$plugin->requires = 2024100700;
+$plugin->maturity = MATURITY_ALPHA;
+$plugin->release = '3.0.0-alpha';
