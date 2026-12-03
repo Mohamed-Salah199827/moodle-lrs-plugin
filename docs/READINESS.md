@@ -1,6 +1,6 @@
 # Release readiness
 
-**Development alpha.** Use the package only for approved isolated testing. Verify the actual supported event and transport contracts before authorizing personal data delivery.
+**Development alpha ready for isolated staging acceptance with synthetic data.** Keep global and course delivery off while setting up staging. Verify the supported event and transport contracts before authorizing personal data delivery.
 
 ## Scope completed
 
@@ -11,7 +11,7 @@
 
 ## Verification evidence
 
-The isolated site installed under Moodle 4.5.1 with PHP 8.3.30 and MySQL 8.4.3. The local PHPUnit run passed 9 tests and 71 assertions. The seeded legacy course and activity migrations passed twice. The Moodle 4.5.1 Composer development dependency audit reported advisories. See [testing and acceptance](TESTING.md).
+GitHub Actions passed both jobs on commit `29012deb`. The Moodle job ran 12 PHPUnit tests with 83 assertions on Moodle 4.5.1, PHP 8.3.37 and MySQL 8.0.43. The local seeded course and activity migrations passed twice, and a database-only restore preserved the fixture metadata and disabled switches. Composer reported 18 known advisories in Moodle's locked development dependencies. [Actions run](https://github.com/Mohamed-Salah199827/moodle-lrs-plugin/actions/runs/47138721786) · [Testing and acceptance](TESTING.md)
 
 ## Acceptance gaps
 
@@ -19,5 +19,5 @@ The isolated site installed under Moodle 4.5.1 with PHP 8.3.30 and MySQL 8.4.3. 
 - Obtain official sandbox and production endpoints, authentication and consumer acknowledgment semantics, approved platform metadata and profile mappings.
 - Inventory and implement the actual attendance, course evaluation and certificate provider adapters.
 - Verify standalone video and multi-video player behavior in browsers. The current connector tracks one main media source per native Resource activity.
-- Run the MySQL 8.0/Linux/Apache compatibility lane, browser/RTL checks, concurrency and performance tests, and a backup and restore rehearsal.
+- Verify Apache and browser/RTL behavior in staging. Run concurrency and performance tests and rehearse a complete application, database and Moodle data restore against a representative legacy installation.
 - Obtain TS Academy privacy approval and evidence of the upstream MIT grant, then follow the NELC acceptance process.

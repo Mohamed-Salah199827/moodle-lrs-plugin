@@ -6,6 +6,7 @@ use local_moodle_lrs_plugin\local\activities;
 use local_moodle_lrs_plugin\local\outbox;
 use local_moodle_lrs_plugin\local\video;
 use local_moodle_lrs_plugin\privacy\provider;
+use local_moodle_lrs_plugin\task\purge_data;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -14,6 +15,7 @@ defined('MOODLE_INTERNAL') || die();
  *
  * @covers \local_moodle_lrs_plugin\observer
  * @covers \local_moodle_lrs_plugin\local\outbox
+ * @covers \local_moodle_lrs_plugin\task\purge_data
  */
 final class lifecycle_test extends \advanced_testcase {
     private function setup_course(bool $active = true): \stdClass {
@@ -116,6 +118,62 @@ final class lifecycle_test extends \advanced_testcase {
         $teacher = $this->getDataGenerator()->create_user(['idnumber' => '1000000008']);
         $this->getDataGenerator()->enrol_user($teacher->id, $course->id, 'editingteacher');
         self::assertSame(0, $DB->count_records('local_nelc_outbox'));
+    }
+
+    public function test_install_and_new_course_default_to_disabled(): void {
+        global $DB;
+        $this->resetAfterTest();
+        self::assertFalse(config::enabled());
+        $course = $this->getDataGenerator()->create_course();
+        $DB->insert_record('local_nelc_course', [
+            'courseid' => $course->id, 'language' => '', 'externalid' => '', 'programurl' => '',
+        ]);
+        foreach (['sandbox', 'production'] as $environment) {
+            set_config('environment', $environment, config::COMPONENT);
+            set_config('enabled', 1, config::COMPONENT);
+            self::assertNull(config::course($course->id, $environment));
+        }
+    }
+
+    public function test_dashboard_capabilities_distinguish_viewer_and_manager(): void {
+        $this->resetAfterTest();
+        $context = \context_system::instance();
+        $viewer = $this->getDataGenerator()->create_user();
+        $roleid = create_role('NELC viewer', 'nelcviewer', '');
+        self::assertFalse(has_capability('local/moodle_lrs_plugin:view', $context, $viewer->id));
+        assign_capability('local/moodle_lrs_plugin:view', CAP_ALLOW, $roleid, $context->id);
+        role_assign($roleid, $viewer->id, $context->id);
+        self::assertTrue(has_capability('local/moodle_lrs_plugin:view', $context, $viewer->id));
+        self::assertFalse(has_capability('local/moodle_lrs_plugin:manage', $context, $viewer->id));
+    }
+
+    public function test_retention_purges_expired_payload_before_delivery(): void {
+        global $DB;
+        $course = $this->setup_course();
+        $learner = $this->getDataGenerator()->create_user(['idnumber' => '1000000009']);
+        $this->getDataGenerator()->enrol_user($learner->id, $course->id, 'student');
+        $row = $DB->get_record('local_nelc_outbox', ['userid' => $learner->id], '*', MUST_EXIST);
+        self::assertNotEmpty($row->payload);
+
+        set_config('enabled', 0, config::COMPONENT);
+        outbox::deliver(static function () {
+            self::fail('A disabled integration must leave queued statements unsent.');
+        });
+        self::assertSame('pending', $DB->get_field('local_nelc_outbox', 'status', ['id' => $row->id]));
+        set_config('enabled', 1, config::COMPONENT);
+
+        set_config('retention', 1, config::COMPONENT);
+        $DB->set_field('local_nelc_outbox', 'timemodified', time() - 2 * DAYSECS, ['id' => $row->id]);
+        (new purge_data())->execute();
+
+        $expired = $DB->get_record('local_nelc_outbox', ['id' => $row->id], '*', MUST_EXIST);
+        self::assertNull($expired->payload);
+        self::assertSame('failed', $expired->status);
+        self::assertSame('retention_expired', $expired->reason);
+        self::assertSame($row->statementid, $expired->statementid);
+        outbox::deliver(static function () {
+            self::fail('An expired statement must not reach the transport.');
+        });
     }
 
     public function test_authoritative_completion_and_privacy_deletion(): void {
