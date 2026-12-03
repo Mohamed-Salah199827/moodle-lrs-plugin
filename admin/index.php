@@ -169,6 +169,9 @@ if (preg_match('/\A\d{4}-\d{2}-\d{2}\z/', $since)) {
 $fields = 'id, courseid, environment, eventtype, statementid, status, reason, attempts, timecreated, timesent';
 $rows = $DB->get_records_select('local_nelc_outbox', implode(' AND ', $where), $conditions, 'id DESC', $fields, 0, 100);
 if ($download) {
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        throw new moodle_exception('invalidrequest');
+    }
     require_sesskey();
     require_capability('local/moodle_lrs_plugin:manage', $context);
     header('Content-Type: text/csv; charset=utf-8');
@@ -278,12 +281,11 @@ foreach ($filters as $key => $val) {
         'type' => $key === 'since' ? 'date' : 'text']);
 }
 echo html_writer::tag('button', get_string('search'), ['type' => 'submit', 'class' => 'btn btn-secondary']);
-if ($canmanage) {
-    echo html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'sesskey', 'value' => sesskey()]);
-    echo html_writer::tag('button', get_string('export', $component), ['type' => 'submit', 'name' => 'download', 'value' => 1,
-        'class' => 'btn btn-secondary']);
-}
 echo html_writer::end_tag('form');
+if ($canmanage) {
+    $exporturl = new moodle_url($pageurl, $filters + ['environment' => $environment, 'download' => 1]);
+    echo $OUTPUT->single_button($exporturl, get_string('export', $component), 'post');
+}
 $table = new html_table();
 $table->head = ['ID', get_string('course'), get_string('filter_eventtype', $component), get_string('filter_status', $component),
     get_string('reason', $component), get_string('attempts', $component), get_string('time'), get_string('actions', $component)];
