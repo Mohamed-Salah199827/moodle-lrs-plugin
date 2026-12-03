@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="TS Academy NELC Moodle code">
+    <file>.</file>
+    <arg name="extensions" value="php"/>
+    <exclude-pattern>*/lang/*</exclude-pattern>
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <!-- Preserve upstream attribution without imposing Moodle's GPL header template. -->
+    <rule ref="moodle">
+        <exclude name="moodle.Commenting.FileExpectedTags"/>
+        <exclude name="moodle.Files.BoilerplateComment"/>
+        <exclude name="moodle.Files.MoodleInternal.MoodleInternalNotNeeded"/>
+        <exclude name="moodle.Commenting.MissingDocblock"/>
+        <exclude name="moodle.Commenting.DocblockDescription"/>
+        <exclude name="moodle.Commenting.VariableComment"/>
+    </rule>
+</ruleset>
